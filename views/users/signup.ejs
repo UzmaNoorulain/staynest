@@ -1,0 +1,39 @@
+<% layout("layouts/boilerplate") %>
+<div class="row mt-3">
+  <div class="col-6 offset-3">
+    <h1 class="heading"><b>SignUp for StayNest</b></h1>
+    <p class="slogan mt-3 mb-3"><i>StayNest — Find Your Perfect Stay.</i></p>
+    <form method="post" action="/signup" class="needs-validation" novalidate>
+      <div class="mb-3">
+        <label for="username" class="form-label">Username:</label>
+        <input
+          name="username"
+          id="username"
+          type="text"
+          class="form-control"
+          required />
+        <div class="valid-feedback">Looks good!</div>
+        <div class="invalid-feedback">Please choose unique username.</div>
+      </div>
+      <div class="mb-3">
+        <label for="email" class="form-label">email:</label>
+        <input
+          name="email"
+          id="email"
+          type="email"
+          class="form-control"
+          required />
+      </div>
+      <div class="mb-3">
+        <label for="password" class="form-label">password:</label>
+        <input
+          name="password"
+          id="password"
+          type="password"
+          class="form-control"
+          required />
+      </div>
+      <button class="btn btn-success mb-3">SignUp</button>
+    </form>
+  </div>
+</div>

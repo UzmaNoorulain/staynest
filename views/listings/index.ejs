@@ -1,0 +1,50 @@
+<% layout("layouts/boilerplate") %>
+<%- include("../includes/header") %>
+<h3>
+  <% if(q){ %>
+    Search Results for "<%= q %>"
+  <% } else { %>
+    All Listings
+  <% } %>
+</h3>
+
+<% if(listings.length === 0){ %>
+
+<div class="alert alert-warning mt-3">
+    No listings found for "<strong><%= q %></strong>".
+</div>
+
+<% } %>
+
+<div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 g-4">
+
+<% for(let listing of listings){ %>
+
+<a href="/listings/<%= listing._id %>" class="text-decoration-none">
+
+<div class="card col listing-card">
+
+<img
+src="<%= listing.image.url %>"
+class="card-img-top"
+style="height:20rem;"
+>
+
+<div class="card-img-overlay"></div>
+
+<div class="card-body">
+<p class="card-text">
+<b><%= listing.title %></b><br>
+₹<%= listing.price.toLocaleString("en-IN") %>
+</p>
+</div>
+
+</div>
+
+</a>
+
+<% } %>
+
+</div>
+  
+
