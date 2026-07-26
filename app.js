@@ -86,9 +86,9 @@ app.listen(8080, () => {
   console.log("app is running on port 8080");
 });
 
-// app.get("/", (req, res) => {
-//   res.send("Hi, I am Root");
-// });
+app.get("/", (req, res) => {
+  res.redirect("/listings");
+});
 
 app.use((req, res, next) => {
   res.locals.successMsg = req.flash("success");
